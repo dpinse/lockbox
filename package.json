@@ -22,7 +22,7 @@
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
-		"@types/libsodium-wrappers-sumo": "^0.7.8",
+		"@types/libsodium-wrappers-sumo": "^0.8.2",
 		"@types/qrcode": "^1.5.6",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
