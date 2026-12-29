@@ -2,6 +2,9 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
+// Contact address on the policy pages. The deploy sets the real one, so it is never in the repository.
+process.env.VITE_CONTACT_EMAIL ||= 'contact@example.com';
+
 export default defineConfig({
 	plugins: [
 		sveltekit({

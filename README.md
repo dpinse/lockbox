@@ -62,6 +62,10 @@ Set both records to **DNS only** (grey cloud). Proxying through Cloudflare would
 
 Every push to `main` then tests, builds and deploys. The site is at `terraform output -raw site_url`.
 
+## Policies
+
+The privacy, terms, accessibility and security pages in `src/routes/` are written for lockbox.dpinse.com. If you host your own copy, rewrite them. They show a contact address: add it as a repository secret named `CONTACT_EMAIL` (Settings → Secrets and variables → Actions → Secrets), or the deploy stops. For a build on your own machine, set `VITE_CONTACT_EMAIL`.
+
 ## License
 
 GPL-3.0. See [LICENSE](LICENSE).

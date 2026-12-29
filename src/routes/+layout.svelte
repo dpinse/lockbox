@@ -7,6 +7,7 @@
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { ready } from '#lib/lockbox/format.ts';
+	import { POLICIES } from '#lib/policies.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -39,7 +40,7 @@
 </header>
 
 <main id="main">
-	{#if loaded}
+	{#if loaded || POLICIES.some((p) => p.href === page.url.pathname)}
 		{@render children()}
 	{:else}
 		<p class="loading" role="status">Loading…</p>
@@ -50,6 +51,12 @@
 <footer>
 	<p>Files are encrypted on this device and never uploaded.</p>
 	<p><a href="https://github.com/dpinse/lockbox">Source on GitHub</a></p>
+	<!-- Full page loads, so the browser still warns before an unsaved key or file is lost. -->
+	<nav class="policies" aria-label="Policies" data-sveltekit-reload>
+		{#each POLICIES as p (p.href)}
+			<a href={p.href} aria-current={page.url.pathname === p.href ? 'page' : undefined}>{p.label}</a>
+		{/each}
+	</nav>
 </footer>
 
 <style>
@@ -131,6 +138,12 @@
 		color: var(--ink-2);
 		display: grid;
 		gap: 4px;
+	}
+	.policies {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px 16px;
+		margin-top: 8px;
 	}
 	footer a {
 		color: var(--ink-2);
