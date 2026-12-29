@@ -55,10 +55,10 @@ jobs:
       - run: npm ci
       - name: Build with the contact address
         env:
-          VITE_CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          VITE_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
         run: |
           if [ -z "$VITE_CONTACT_EMAIL" ]; then
-            echo "::error::Add the CONTACT_EMAIL secret; the policy pages show it."
+            echo "::error::Add the CONTACT_EMAIL repository variable; the policy pages show it."
             exit 1
           fi
           npm run build
