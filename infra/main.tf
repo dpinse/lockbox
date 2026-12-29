@@ -38,6 +38,7 @@ resource "aws_acm_certificate" "site" {
   count             = local.custom_domain ? 1 : 0
   provider          = aws.us_east_1
   domain_name       = var.domain_name
+  key_algorithm     = "EC_secp384r1" # ACM defaults to RSA 2048, and P-384 is the strongest it issues that CloudFront accepts
   validation_method = "DNS"
 
   lifecycle {
